@@ -1,8 +1,20 @@
 # Keeper of the Hollow: backlog
 
-Updated 2026-12-03 with 3D v0.24.0 Mend the meadow (BC's pick from the 2026-12-03 review: fix Home Meadows first).
+Updated 2026-12-03 with 3D v0.25.0 Night kinds (BC said yes to the plan on 2026-12-03: three small releases, night kinds first).
 
 ## Done
+
+- v0.25.0 Night kinds (2026-12-03, kit 1.28.0): four kinds of night (clear moon, mist, light rain, firefly night), one per 10 minute night in a per-slot order that starts with the moon and brings every kind back within four nights. Silver moonlight and the moon on nearby water, low mist sheets, rain all night on rain nights (the rain timer is gone), more fireflies. A nightfall note and the Map line. Night Wonders: eight finds that show only on their own kind of night (Home Meadows 58 to 66). Item 35, part 1.
+
+### Judgment calls in v0.25.0 (for BC)
+
+1. Diorama never shows the sky, so the moon night shows as silver light and the moon on the water. The moon and stars show from the low camera.
+2. The silver look lowers the colour of the whole picture on moon nights.
+3. The moon on the water lies along the camera's view.
+4. The two older rain finds show only on rain nights now (one night in four, all night).
+5. One Journal hint for all eight new finds until v0.26.0.
+6. Moon Pebble, not Moonstone (the Deep Cave has a Moonstone).
+7. Mist lies flat over the ground.
 
 - v0.24.0 Mend the meadow (2026-12-03, kit 1.28.0): the Old Well as an open stone well with a broken frame until mended, Mira moved 6 m from the well (29, 30), the prompt hides during talks (30), the opening story bug with photo mode, see-through trees, bushes and rocks on the camera line (27), three cameras with Diorama the default (22), the West Field rock, the lookout trunk and crown, edges on all three ladder tops (31, 32, 33), a solid deck on the mended bridge (34). The game page promises only what is open.
 
@@ -111,9 +123,10 @@ Item 24, the Lantern Hill title card, shipped in v0.19.0 (BC said go on 2026-11-
 21. In part in 3D v0.15.0 (larger open areas, paths and lamp posts in Home Meadows). Still open: towns, farms, roads in the other lands, a bigger map. A bigger, more lifelike world (BC, 2026-11-15): bigger biomes, more open space between areas and denser scenery in others. Towns in some areas with farms, farm animals and several buildings. Roads with light posts at the crossings, and touches like that. Overlaps item 8 (storybook restyle) and idea 6 (Village Buildings). Roads bring in the road rules G6.5 and G6.6, which the game skips today. Bigger lands need the reach and access reports, the end to end walk and a frame rate check on the Retroid.
 22. Suno music, optional (BC, 2026-11-16, waits on G8.7). The Home Meadows songs are BC's picks and stay. Suno is an option for the lands still on code-made music when the four new biomes come (item 1).
 
-35. Proposed next (2026-12-03 review, waiting on BC): something new every night. Night kinds (clear moon, mist, light rain, firefly nights) with a few finds that show only on that kind of night, never timed, back on a later night. Unfound finds as shadows in the Journal with a one-line hint. The lantern glows warmer near an unfound find. Wanderers that turn up in a new place each night.
+35. Something new every night (BC said yes 2026-12-03, three small releases). Done: v0.25.0 Night kinds. Next: v0.26.0 Journal hints (a one-line hint per unfound find, night finds name their night) and a warmer lantern near an unfound find, with a Settings switch, on by default. Then v0.27.0 one Thimblefolk wanderer in a new spot each night who gives a lead to an unfound find.
 36. Proposed after that: switch on the Autumn Woods with its guardian and the second shard, and the bridge with a real way across.
 37. Open items from v0.24.0: `web_v04` and `web_v08` still set the old Classic camera through `cfg={"camstyle": 0}` and need the three cameras. The echo bonus in `world.nearest()` still lets the well's prompt reach Mira's strip. `hud.say()` during the opening story still leaves the welcome waiting. The tree fade needs a frame rate check on a phone and the Retroid. From the v0.24.0 fresh review: `_rim()` makes new materials and box meshes per edge piece (E2.3), a panel that cuts the opening story short shows the welcome behind it, the West Field rock's square cap overhangs its six-sided pillar by about 0.8 m (a look call for BC), and nothing yet checks that the well portrait and story cards still match the new well.
+38. Open items from v0.25.0: a frame rate check of mist, moon glints and firefly nights on a phone and the Retroid. `web_pad` start-up lines miss on a busy PC (the slot loads slower than the test waits). `web_v16` Elowen choice lines fail on this PC on both v0.24.0 and v0.25.0. The Map "finds left" count includes Night Wonders hidden tonight. Fast test runs draw no rain, so `web_v25` reads `rain_on`.
 
 ## Ideas to choose from (BC picks by number)
 
