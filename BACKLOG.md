@@ -1,12 +1,28 @@
 # Keeper of the Hollow: backlog
 
-Updated 2026-12-04 with 3D v0.27.0 The night wanderer (item 35, part 3).
+Updated 2026-12-04 with 3D v0.28.0 The Autumn Woods (item 36).
 
 ## Done
 
 - v0.26.0 Journal hints and a warm lantern (2026-12-03, kit 1.28.0): a one-line hint for all 156 finds (night finds name their night), the Journal hint strip with tap, click, drag and D-pad, the pinned find's hint on the Map, the lantern warming near a find you can take right now with a soft halo, and the Lantern hints setting (on). Item 35, part 2.
 
 - v0.27.0 The night wanderer (2026-12-04, kit 1.28.0): Tansy, a Thimblefolk wanderer with a staff and a pack, stands at a new spot in Home Meadows each night in a 9-night cycle (all 8 spots, one twice, never the same spot two nights running, every spot meets all four kinds of night). She talks about tonight's kind, gives one lead a night to an unfound find by its hint and pins it, and says goodnight. Item 35, part 3. Item 35 is done.
+
+- v0.28.0 The Autumn Woods (2026-12-04, kit 1.28.0): the Autumn Woods open with Home Meadows: 36 more finds, Juniper, Wren and Hazel, and Grandmother Owl with her three riddles for the second shard. The river stays a wall: the mended bridge and the log tunnel after it are the only ways over. The shovel stays in the West Field and any second full set gives the Lantern, for good. Grandmother Owl is dressed as an owl with her own portrait. Juniper and Wren no longer promise the gate or the boat. Counts use the open lands only. Item 36.
+
+### Judgment calls in v0.28.0 (for BC)
+
+1. Grandmother Owl: the first portrait of the plain stand-in read as a blob, so she got a face, gold eyes, a beak, short tufts, a speckled chest and folded wings, still built in code. Her portrait is head and shoulders.
+2. The autumn set no longer gives the Lantern. Only a second full set does. A first set of leaves gives the Trail Boots only.
+3. Juniper and Wren: while their lands are off, their asks and thanks say the gate will open in time and the boat needs work. Their own lines come back when those lands open.
+4. The closed lines end in "Not yet." or fit each place, in place of "Home Meadows first".
+5. Her new line after the shard: "I have nothing more to trade, small one."
+6. Map travel to a woods signpost works once that signpost is found on foot.
+7. The river wall stands 50 m high, above every updraft and peak.
+8. Ada's set count counts sets with at least one find in an open land. Sets split with a closed land count but cannot finish yet.
+9. The Journal still draws a cell for every find in a set, including finds in closed lands. Only the counts changed.
+10. The cairn line says "every high place open so far" while some cairns are in closed lands.
+11. `web_v04` checks the summit camera against flat ground (1.3 times) in place of a fixed 21 m (BC asked for the suite fix).
 
 ### Judgment calls in v0.27.0 (for BC)
 
@@ -149,11 +165,12 @@ Item 24, the Lantern Hill title card, shipped in v0.19.0 (BC said go on 2026-11-
 22. Suno music, optional (BC, 2026-11-16, waits on G8.7). The Home Meadows songs are BC's picks and stay. Suno is an option for the lands still on code-made music when the four new biomes come (item 1).
 
 35. Something new every night (BC said yes 2026-12-03, three small releases). Done: v0.25.0 Night kinds, v0.26.0 Journal hints and the warm lantern, v0.27.0 The night wanderer (Tansy).
-36. Proposed after that: switch on the Autumn Woods with its guardian and the second shard, and the bridge with a real way across.
-37. Open items from v0.24.0: `web_v04` and `web_v08` still set the old Classic camera through `cfg={"camstyle": 0}` and need the three cameras. The echo bonus in `world.nearest()` still lets the well's prompt reach Mira's strip. `hud.say()` during the opening story still leaves the welcome waiting. The tree fade needs a frame rate check on a phone and the Retroid. From the v0.24.0 fresh review: `_rim()` makes new materials and box meshes per edge piece (E2.3), a panel that cuts the opening story short shows the welcome behind it, the West Field rock's square cap overhangs its six-sided pillar by about 0.8 m (a look call for BC), and nothing yet checks that the well portrait and story cards still match the new well.
+36. Autumn Woods, two small releases (BC 2026-12-04). Done: v0.28.0 The Autumn Woods (switched on, bridge, Grandmother Owl, shard 2). Next: v0.29.0 dress the woods: lamp posts, their own music area, Tansy spots and a Night Wonder or two.
+37. Open items from v0.24.0: `web_v04` fixed in v0.28.0. `web_v08` still sets the old Classic camera through `cfg={"camstyle": 0}` and need the three cameras. The echo bonus in `world.nearest()` still lets the well's prompt reach Mira's strip. `hud.say()` during the opening story still leaves the welcome waiting. The tree fade needs a frame rate check on a phone and the Retroid. From the v0.24.0 fresh review: `_rim()` makes new materials and box meshes per edge piece (E2.3), a panel that cuts the opening story short shows the welcome behind it, the West Field rock's square cap overhangs its six-sided pillar by about 0.8 m (a look call for BC), and nothing yet checks that the well portrait and story cards still match the new well.
 38. Open items from v0.25.0: a frame rate check of mist, moon glints and firefly nights on a phone and the Retroid. `web_pad` start-up lines miss on a busy PC (the slot loads slower than the test waits). `web_v16` Elowen choice lines fail on this PC on both v0.24.0 and v0.25.0. The Map "finds left" count includes Night Wonders hidden tonight. Fast test runs draw no rain, so `web_v25` reads `rain_on`.
 39. Open items from v0.26.0: a real finger swipe on the Journal and the lantern light on a phone and the Retroid. `web_pad` waited only 8 s for the slot to load, which a busy PC overran. It now waits up to 45 s (fixed in v0.26.0). Browser suites use fixed ports that other sessions also use (8796, 8798).
 40. Open items from v0.27.0: Tansy on a real phone and the Retroid. From the fresh review: the staff trails her hand by one frame and its ribbon faces one fixed way (`world.gd` `_wander_staff()`), and nothing checks that the staff stays in her hand. If the night turns during her three page hello, she moves and her buttons open where she no longer stands. If the keeper stands on her next spot when the night turns, her solid appears inside the keeper. Her capsule on the two path spots (the Glade trail bend and the Shore lane) is not walk-tested. Go to Tansy drops the keeper 1.6 m south of her, which may be water at the pond spot. Go to a place > Tansy is not hidden when Home Meadows is off. The stamp called Wanderer (open every land) may read as hers. `loudness.py` needs ffmpeg, which BC's PC lacks (no audio changed in v0.27.0).
+41. Open items from v0.28.0: the woods on a real phone and the Retroid (frame rate with the woods built). Gliding at the river wall is checked by height only, not in a browser. The Journal draws cells for finds in closed lands. The "lands" stamp needs Bram (cave) and cannot be earned. Juniper's level 4 tale speaks of the peaks as climbed. Anna's camp still needs all nine well stones. The Pond King's give line has no portrait. Suites not run on this build: `web_v07`, `web_v08`, `web_v12`, `web_std` and the full end-to-end run.
 
 ## Ideas to choose from (BC picks by number)
 
@@ -202,6 +219,10 @@ From the Open items in `STANDARDS_OVERRIDES.md`, plus what has not been tried on
 
 ## Decisions from BC
 
+- 2026-12-04: the Autumn Woods come back in two small releases. v0.28.0 switches them on with the bridge, Grandmother Owl and the second shard. v0.29.0 dresses them (lamp posts, their own music area, Tansy spots, a Night Wonder or two).
+- 2026-12-04: the river stays a wall. The mended bridge and the log tunnel after it are the only ways across. No swimming over.
+- 2026-12-04: the shovel stays in the West Field and any second full set gives the Lantern, for good, with the woods on.
+- 2026-12-04: Grandmother Owl keeps the big owl stand-in model and gets a speech box portrait drawn from it, like the Pond King.
 - 2026-11-14: the game is Keeper of the Hollow. The first lamp keeper is Anna. The lantern is the Waylight. Its pieces are shards. The princess is Elowen. The small folk are the Thimblefolk.
 - 2026-11-14: the Old Well belongs to the story. Echoes fill it. The four bundles mend it.
 - 2026-11-14: all text uses the rounded see-through pill look.
