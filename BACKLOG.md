@@ -1,10 +1,24 @@
 # Keeper of the Hollow: backlog
 
-Updated 2026-12-03 with 3D v0.26.0 Journal hints and a warm lantern (item 35, part 2).
+Updated 2026-12-04 with 3D v0.27.0 The night wanderer (item 35, part 3).
 
 ## Done
 
 - v0.26.0 Journal hints and a warm lantern (2026-12-03, kit 1.28.0): a one-line hint for all 156 finds (night finds name their night), the Journal hint strip with tap, click, drag and D-pad, the pinned find's hint on the Map, the lantern warming near a find you can take right now with a soft halo, and the Lantern hints setting (on). Item 35, part 2.
+
+- v0.27.0 The night wanderer (2026-12-04, kit 1.28.0): Tansy, a Thimblefolk wanderer with a staff and a pack, stands at a new spot in Home Meadows each night in a 9-night cycle (all 8 spots, one twice, never the same spot two nights running, every spot meets all four kinds of night). She talks about tonight's kind, gives one lead a night to an unfound find by its hint and pins it, and says goodnight. Item 35, part 3. Item 35 is done.
+
+### Judgment calls in v0.27.0 (for BC)
+
+1. Spot order (BC, 2026-12-04): a 9-night cycle. The fourth spot of the slot's shuffle plays twice, as night 9.
+2. Her model is Pip's, recoloured with a slate-blue hooded cape, a lavender tunic and honey hair. Every KayKit base is in use. She may read as Pip from far away.
+3. Leads can be photo finds, dig finds before the shovel and bugs before the net. The hint does not say a tool is needed.
+4. Any leads? replaces your own Journal pin with hers.
+5. Asking again repeats the same lead word for word.
+6. A name label floats over her, like the neighbors. No map marker.
+7. She stands in Home Meadows every night, all night. Dawn is not built yet.
+8. The staff follows her left hand bone each frame. It trails the hand by one frame and its ribbon faces one fixed way.
+9. The farewell is picked by the day, so in one slot each kind of night keeps the same farewell.
 
 ### Judgment calls in v0.26.0 (for BC)
 
@@ -134,11 +148,12 @@ Item 24, the Lantern Hill title card, shipped in v0.19.0 (BC said go on 2026-11-
 21. In part in 3D v0.15.0 (larger open areas, paths and lamp posts in Home Meadows). Still open: towns, farms, roads in the other lands, a bigger map. A bigger, more lifelike world (BC, 2026-11-15): bigger biomes, more open space between areas and denser scenery in others. Towns in some areas with farms, farm animals and several buildings. Roads with light posts at the crossings, and touches like that. Overlaps item 8 (storybook restyle) and idea 6 (Village Buildings). Roads bring in the road rules G6.5 and G6.6, which the game skips today. Bigger lands need the reach and access reports, the end to end walk and a frame rate check on the Retroid.
 22. Suno music, optional (BC, 2026-11-16, waits on G8.7). The Home Meadows songs are BC's picks and stay. Suno is an option for the lands still on code-made music when the four new biomes come (item 1).
 
-35. Something new every night (BC said yes 2026-12-03, three small releases). Done: v0.25.0 Night kinds, v0.26.0 Journal hints and the warm lantern. Next: v0.27.0 one Thimblefolk wanderer in a new spot each night who gives a lead to an unfound find.
+35. Something new every night (BC said yes 2026-12-03, three small releases). Done: v0.25.0 Night kinds, v0.26.0 Journal hints and the warm lantern, v0.27.0 The night wanderer (Tansy).
 36. Proposed after that: switch on the Autumn Woods with its guardian and the second shard, and the bridge with a real way across.
 37. Open items from v0.24.0: `web_v04` and `web_v08` still set the old Classic camera through `cfg={"camstyle": 0}` and need the three cameras. The echo bonus in `world.nearest()` still lets the well's prompt reach Mira's strip. `hud.say()` during the opening story still leaves the welcome waiting. The tree fade needs a frame rate check on a phone and the Retroid. From the v0.24.0 fresh review: `_rim()` makes new materials and box meshes per edge piece (E2.3), a panel that cuts the opening story short shows the welcome behind it, the West Field rock's square cap overhangs its six-sided pillar by about 0.8 m (a look call for BC), and nothing yet checks that the well portrait and story cards still match the new well.
 38. Open items from v0.25.0: a frame rate check of mist, moon glints and firefly nights on a phone and the Retroid. `web_pad` start-up lines miss on a busy PC (the slot loads slower than the test waits). `web_v16` Elowen choice lines fail on this PC on both v0.24.0 and v0.25.0. The Map "finds left" count includes Night Wonders hidden tonight. Fast test runs draw no rain, so `web_v25` reads `rain_on`.
 39. Open items from v0.26.0: a real finger swipe on the Journal and the lantern light on a phone and the Retroid. `web_pad` waited only 8 s for the slot to load, which a busy PC overran. It now waits up to 45 s (fixed in v0.26.0). Browser suites use fixed ports that other sessions also use (8796, 8798).
+40. Open items from v0.27.0: Tansy on a real phone and the Retroid. From the fresh review: the staff trails her hand by one frame and its ribbon faces one fixed way (`world.gd` `_wander_staff()`), and nothing checks that the staff stays in her hand. If the night turns during her three page hello, she moves and her buttons open where she no longer stands. If the keeper stands on her next spot when the night turns, her solid appears inside the keeper. Her capsule on the two path spots (the Glade trail bend and the Shore lane) is not walk-tested. Go to Tansy drops the keeper 1.6 m south of her, which may be water at the pond spot. Go to a place > Tansy is not hidden when Home Meadows is off. The stamp called Wanderer (open every land) may read as hers. `loudness.py` needs ffmpeg, which BC's PC lacks (no audio changed in v0.27.0).
 
 ## Ideas to choose from (BC picks by number)
 
