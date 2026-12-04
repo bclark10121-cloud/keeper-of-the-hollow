@@ -1,6 +1,6 @@
 # Keeper of the Hollow: backlog
 
-Updated 2026-12-04 with 3D v0.28.0 The Autumn Woods (item 36).
+Updated 2026-12-04 with 3D v0.29.0 Dressing the woods (item 36, part 2).
 
 ## Done
 
@@ -9,6 +9,19 @@ Updated 2026-12-04 with 3D v0.28.0 The Autumn Woods (item 36).
 - v0.27.0 The night wanderer (2026-12-04, kit 1.28.0): Tansy, a Thimblefolk wanderer with a staff and a pack, stands at a new spot in Home Meadows each night in a 9-night cycle (all 8 spots, one twice, never the same spot two nights running, every spot meets all four kinds of night). She talks about tonight's kind, gives one lead a night to an unfound find by its hint and pins it, and says goodnight. Item 35, part 3. Item 35 is done.
 
 - v0.28.0 The Autumn Woods (2026-12-04, kit 1.28.0): the Autumn Woods open with Home Meadows: 36 more finds, Juniper, Wren and Hazel, and Grandmother Owl with her three riddles for the second shard. The river stays a wall: the mended bridge and the log tunnel after it are the only ways over. The shovel stays in the West Field and any second full set gives the Lantern, for good. Grandmother Owl is dressed as an owl with her own portrait. Juniper and Wren no longer promise the gate or the boat. Counts use the open lands only. Item 36.
+
+- v0.29.0 Dressing the woods (2026-12-04, kit 1.28.0): 12 lamp posts along the Autumn Woods' paths, the woods' own song "Wooden Inn" (BC's pick, CC0, used as is, override 6), Tansy in 4 woods spots (12 in all, a 13-night cycle once the bridge is mended), a new set "Autumn Night Wonders" (Moon Leaf, Dewy Web, Leaf Boat, Ember Berry, one per kind of night), woods fireflies and mist, moths at every post. Item 36 is done.
+
+### Judgment calls in v0.29.0 (for BC)
+
+1. The woods' dressing lives in its own file, `data/autumn.json`.
+2. Lamp post spots, Tansy's 4 woods spots and their names, and the 4 new finds' spots, names and hints were chosen by the builders.
+3. Before the bridge is mended, Tansy keeps her 8 meadow spots and leads only to finds on that side. When the bridge mends, she can move to a new spot in the middle of that night.
+4. Before the bridge, once only woods finds are left, Any leads? gives her "you have found everything" line.
+5. Ember Berry's hint names the top of Amber Beach's west end. Leaf Boat sits by the river, since the woods have no stream.
+6. Wooden Inn loops with a hard cut and is not level-matched (BC's choice).
+7. Five older Home Meadows posts stand closer than 4 m to a thing, the worst 1.4 m. Left as they were.
+8. `web_v16` now stands at the well's act spot with the net in the bag, so Act reaches Elowen and not the net (BC asked for the suite fix).
 
 ### Judgment calls in v0.28.0 (for BC)
 
@@ -165,12 +178,13 @@ Item 24, the Lantern Hill title card, shipped in v0.19.0 (BC said go on 2026-11-
 22. Suno music, optional (BC, 2026-11-16, waits on G8.7). The Home Meadows songs are BC's picks and stay. Suno is an option for the lands still on code-made music when the four new biomes come (item 1).
 
 35. Something new every night (BC said yes 2026-12-03, three small releases). Done: v0.25.0 Night kinds, v0.26.0 Journal hints and the warm lantern, v0.27.0 The night wanderer (Tansy).
-36. Autumn Woods, two small releases (BC 2026-12-04). Done: v0.28.0 The Autumn Woods (switched on, bridge, Grandmother Owl, shard 2). Next: v0.29.0 dress the woods: lamp posts, their own music area, Tansy spots and a Night Wonder or two.
+36. Autumn Woods, two small releases (BC 2026-12-04). Done: v0.28.0 The Autumn Woods (switched on, bridge, Grandmother Owl, shard 2). Done: v0.29.0 Dressing the woods. Item 36 is done.
 37. Open items from v0.24.0: `web_v04` fixed in v0.28.0. `web_v08` still sets the old Classic camera through `cfg={"camstyle": 0}` and need the three cameras. The echo bonus in `world.nearest()` still lets the well's prompt reach Mira's strip. `hud.say()` during the opening story still leaves the welcome waiting. The tree fade needs a frame rate check on a phone and the Retroid. From the v0.24.0 fresh review: `_rim()` makes new materials and box meshes per edge piece (E2.3), a panel that cuts the opening story short shows the welcome behind it, the West Field rock's square cap overhangs its six-sided pillar by about 0.8 m (a look call for BC), and nothing yet checks that the well portrait and story cards still match the new well.
-38. Open items from v0.25.0: a frame rate check of mist, moon glints and firefly nights on a phone and the Retroid. `web_pad` start-up lines miss on a busy PC (the slot loads slower than the test waits). `web_v16` Elowen choice lines fail on this PC on both v0.24.0 and v0.25.0. The Map "finds left" count includes Night Wonders hidden tonight. Fast test runs draw no rain, so `web_v25` reads `rain_on`.
+38. Open items from v0.25.0: a frame rate check of mist, moon glints and firefly nights on a phone and the Retroid. `web_pad` start-up lines miss on a busy PC (the slot loads slower than the test waits). `web_v16` Elowen choice lines fixed in v0.29.0 (the suite stood between the well and the net). The Map "finds left" count includes Night Wonders hidden tonight. Fast test runs draw no rain, so `web_v25` reads `rain_on`.
 39. Open items from v0.26.0: a real finger swipe on the Journal and the lantern light on a phone and the Retroid. `web_pad` waited only 8 s for the slot to load, which a busy PC overran. It now waits up to 45 s (fixed in v0.26.0). Browser suites use fixed ports that other sessions also use (8796, 8798).
 40. Open items from v0.27.0: Tansy on a real phone and the Retroid. From the fresh review: the staff trails her hand by one frame and its ribbon faces one fixed way (`world.gd` `_wander_staff()`), and nothing checks that the staff stays in her hand. If the night turns during her three page hello, she moves and her buttons open where she no longer stands. If the keeper stands on her next spot when the night turns, her solid appears inside the keeper. Her capsule on the two path spots (the Glade trail bend and the Shore lane) is not walk-tested. Go to Tansy drops the keeper 1.6 m south of her, which may be water at the pond spot. Go to a place > Tansy is not hidden when Home Meadows is off. The stamp called Wanderer (open every land) may read as hers. `loudness.py` needs ffmpeg, which BC's PC lacks (no audio changed in v0.27.0).
 41. Open items from v0.28.0: the woods on a real phone and the Retroid (frame rate with the woods built). Gliding at the river wall is checked by height only, not in a browser. The Journal draws cells for finds in closed lands. The "lands" stamp needs Bram (cave) and cannot be earned. Juniper's level 4 tale speaks of the peaks as climbed. Anna's camp still needs all nine well stones. The Pond King's give line has no portrait. Suites not run on this build: `web_v07`, `web_v08`, `web_v12`, `web_std` and the full end-to-end run.
+42. Open items from v0.29.0: the woods' lamps, mist and fireflies on a real phone and the Retroid (frame rate). Wooden Inn's loop seam and loudness (override 6). Five older Home Meadows posts closer than 4 m to a thing (worst 1.4 m, (39,45) and (7,37)). `lamps_near()` repeats `wander_report()`'s list. With Home Meadows off there is no night-kind look. The 8.2 MB song loads at start (G6.16 first-screen budget not measured).
 
 ## Ideas to choose from (BC picks by number)
 
@@ -219,6 +233,9 @@ From the Open items in `STANDARDS_OVERRIDES.md`, plus what has not been tried on
 
 ## Decisions from BC
 
+- 2026-12-04 (v0.29.0): the Autumn Woods get their own area music. BC picked "Wooden Inn" (Indieteur, CC0, OpenGameArt) from three CC0 tracks and chose to use the MP3 as is, not level-matched and with no loop fades (no ffmpeg installed). Override 6 (G5.28).
+- 2026-12-04 (v0.29.0): Tansy gets 4 spots in the Autumn Woods, 12 in all, in a 13-night cycle (one spot twice, never two nights running, every spot meets all four night kinds).
+- 2026-12-04 (v0.29.0): a new set "Autumn Night Wonders", one woods find per night kind (moon, mist, rain, fireflies). Finished sets on old saves stay finished.
 - 2026-12-04: the Autumn Woods come back in two small releases. v0.28.0 switches them on with the bridge, Grandmother Owl and the second shard. v0.29.0 dresses them (lamp posts, their own music area, Tansy spots, a Night Wonder or two).
 - 2026-12-04: the river stays a wall. The mended bridge and the log tunnel after it are the only ways across. No swimming over.
 - 2026-12-04: the shovel stays in the West Field and any second full set gives the Lantern, for good, with the woods on.
