@@ -1,6 +1,6 @@
 # Keeper of the Hollow: backlog
 
-Updated 2026-12-04 with 3D v0.29.0 Dressing the woods (item 36, part 2).
+Updated 2026-12-04 with 3D v0.29.1 Loose ends (open items 37 to 42).
 
 ## Done
 
@@ -11,6 +11,21 @@ Updated 2026-12-04 with 3D v0.29.0 Dressing the woods (item 36, part 2).
 - v0.28.0 The Autumn Woods (2026-12-04, kit 1.28.0): the Autumn Woods open with Home Meadows: 36 more finds, Juniper, Wren and Hazel, and Grandmother Owl with her three riddles for the second shard. The river stays a wall: the mended bridge and the log tunnel after it are the only ways over. The shovel stays in the West Field and any second full set gives the Lantern, for good. Grandmother Owl is dressed as an owl with her own portrait. Juniper and Wren no longer promise the gate or the boat. Counts use the open lands only. Item 36.
 
 - v0.29.0 Dressing the woods (2026-12-04, kit 1.28.0): 12 lamp posts along the Autumn Woods' paths, the woods' own song "Wooden Inn" (BC's pick, CC0, used as is, override 6), Tansy in 4 woods spots (12 in all, a 13-night cycle once the bridge is mended), a new set "Autumn Night Wonders" (Moon Leaf, Dewy Web, Leaf Boat, Ember Berry, one per kind of night), woods fireflies and mist, moths at every post. Item 36 is done.
+
+- v0.29.1 Loose ends (2026-12-04, kit 1.28.0): the code and test lines of open items 37 to 42. The welcome waits for the story and any panel, the well no longer reaches Mira's strip, Tansy waits while you talk or stand on her next spot, her staff follows her hand, Go to Tansy lands on dry ground and hides with her land, the Map counts tonight's finds only, the Pond King and the owl show portraits on their give lines, Juniper's chapter 4 line waits for the peaks, Anna's stones name the closed lands, the Journal hides closed-land cells, the stamp Explorer counts open lands, the West Field rock gets a six-sided cap, four lamp posts moved, the night look works with only the woods on, `_rim()` shares its mesh and materials, songs load late. Every browser suite has its own port. The device, sound and end-to-end lines move to item 43.
+
+### Judgment calls in v0.29.1 (for BC)
+
+1. Tansy waits for any talk, not only her own.
+2. Anna's closed-stones line shows when you read a stone and on the Journal stones line.
+3. A land counts as visited once the keeper stands on its ground, not on the title card.
+4. Juniper's closed chapter 4 line is new wording.
+5. The lamp post at (46,12) moved 3 tiles to the crossing at (49,15). Nothing closer stood 4 m clear, so the clearing has no post of its own now.
+6. The rock pillar's top widened from 2.0 to 2.3 m to carry the six-sided cap. The secret chest moved in to (1.1, -1.1).
+7. With Home Meadows off the moon never shows on the water.
+8. The old picture story cards are no longer used, so `web_v12` checks the story's text, narrator and box only.
+9. Loading a save with the keeper on Tansy's spot moves the keeper to a free tile beside her.
+10. Old v0.29.0 lines said five posts stood too close. They were five entries on four posts, and all four moved.
 
 ### Judgment calls in v0.29.0 (for BC)
 
@@ -179,12 +194,13 @@ Item 24, the Lantern Hill title card, shipped in v0.19.0 (BC said go on 2026-11-
 
 35. Something new every night (BC said yes 2026-12-03, three small releases). Done: v0.25.0 Night kinds, v0.26.0 Journal hints and the warm lantern, v0.27.0 The night wanderer (Tansy).
 36. Autumn Woods, two small releases (BC 2026-12-04). Done: v0.28.0 The Autumn Woods (switched on, bridge, Grandmother Owl, shard 2). Done: v0.29.0 Dressing the woods. Item 36 is done.
-37. Open items from v0.24.0: `web_v04` fixed in v0.28.0. `web_v08` still sets the old Classic camera through `cfg={"camstyle": 0}` and need the three cameras. The echo bonus in `world.nearest()` still lets the well's prompt reach Mira's strip. `hud.say()` during the opening story still leaves the welcome waiting. The tree fade needs a frame rate check on a phone and the Retroid. From the v0.24.0 fresh review: `_rim()` makes new materials and box meshes per edge piece (E2.3), a panel that cuts the opening story short shows the welcome behind it, the West Field rock's square cap overhangs its six-sided pillar by about 0.8 m (a look call for BC), and nothing yet checks that the well portrait and story cards still match the new well.
-38. Open items from v0.25.0: a frame rate check of mist, moon glints and firefly nights on a phone and the Retroid. `web_pad` start-up lines miss on a busy PC (the slot loads slower than the test waits). `web_v16` Elowen choice lines fixed in v0.29.0 (the suite stood between the well and the net). The Map "finds left" count includes Night Wonders hidden tonight. Fast test runs draw no rain, so `web_v25` reads `rain_on`.
-39. Open items from v0.26.0: a real finger swipe on the Journal and the lantern light on a phone and the Retroid. `web_pad` waited only 8 s for the slot to load, which a busy PC overran. It now waits up to 45 s (fixed in v0.26.0). Browser suites use fixed ports that other sessions also use (8796, 8798).
-40. Open items from v0.27.0: Tansy on a real phone and the Retroid. From the fresh review: the staff trails her hand by one frame and its ribbon faces one fixed way (`world.gd` `_wander_staff()`), and nothing checks that the staff stays in her hand. If the night turns during her three page hello, she moves and her buttons open where she no longer stands. If the keeper stands on her next spot when the night turns, her solid appears inside the keeper. Her capsule on the two path spots (the Glade trail bend and the Shore lane) is not walk-tested. Go to Tansy drops the keeper 1.6 m south of her, which may be water at the pond spot. Go to a place > Tansy is not hidden when Home Meadows is off. The stamp called Wanderer (open every land) may read as hers. `loudness.py` needs ffmpeg, which BC's PC lacks (no audio changed in v0.27.0).
-41. Open items from v0.28.0: the woods on a real phone and the Retroid (frame rate with the woods built). Gliding at the river wall is checked by height only, not in a browser. The Journal draws cells for finds in closed lands. The "lands" stamp needs Bram (cave) and cannot be earned. Juniper's level 4 tale speaks of the peaks as climbed. Anna's camp still needs all nine well stones. The Pond King's give line has no portrait. Suites not run on this build: `web_v07`, `web_v08`, `web_v12`, `web_std` and the full end-to-end run.
-42. Open items from v0.29.0: the woods' lamps, mist and fireflies on a real phone and the Retroid (frame rate). Wooden Inn's loop seam and loudness (override 6). Five older Home Meadows posts closer than 4 m to a thing (worst 1.4 m, (39,45) and (7,37)). `lamps_near()` repeats `wander_report()`'s list. With Home Meadows off there is no night-kind look. The 8.2 MB song loads at start (G6.16 first-screen budget not measured).
+37. Done in v0.29.1 except the lines moved to item 43. Open items from v0.24.0: `web_v04` fixed in v0.28.0. `web_v08` still sets the old Classic camera through `cfg={"camstyle": 0}` and need the three cameras. The echo bonus in `world.nearest()` still lets the well's prompt reach Mira's strip. `hud.say()` during the opening story still leaves the welcome waiting. The tree fade needs a frame rate check on a phone and the Retroid. From the v0.24.0 fresh review: `_rim()` makes new materials and box meshes per edge piece (E2.3), a panel that cuts the opening story short shows the welcome behind it, the West Field rock's square cap overhangs its six-sided pillar by about 0.8 m (a look call for BC), and nothing yet checks that the well portrait and story cards still match the new well.
+38. Done in v0.29.1 except the lines moved to item 43. Open items from v0.25.0: a frame rate check of mist, moon glints and firefly nights on a phone and the Retroid. `web_pad` start-up lines miss on a busy PC (the slot loads slower than the test waits). `web_v16` Elowen choice lines fixed in v0.29.0 (the suite stood between the well and the net). The Map "finds left" count includes Night Wonders hidden tonight. Fast test runs draw no rain, so `web_v25` reads `rain_on`.
+39. Done in v0.29.1 except the lines moved to item 43. Open items from v0.26.0: a real finger swipe on the Journal and the lantern light on a phone and the Retroid. `web_pad` waited only 8 s for the slot to load, which a busy PC overran. It now waits up to 45 s (fixed in v0.26.0). Browser suites use fixed ports that other sessions also use (8796, 8798).
+40. Done in v0.29.1 except the lines moved to item 43. Open items from v0.27.0: Tansy on a real phone and the Retroid. From the fresh review: the staff trails her hand by one frame and its ribbon faces one fixed way (`world.gd` `_wander_staff()`), and nothing checks that the staff stays in her hand. If the night turns during her three page hello, she moves and her buttons open where she no longer stands. If the keeper stands on her next spot when the night turns, her solid appears inside the keeper. Her capsule on the two path spots (the Glade trail bend and the Shore lane) is not walk-tested. Go to Tansy drops the keeper 1.6 m south of her, which may be water at the pond spot. Go to a place > Tansy is not hidden when Home Meadows is off. The stamp called Wanderer (open every land) may read as hers. `loudness.py` needs ffmpeg, which BC's PC lacks (no audio changed in v0.27.0).
+41. Done in v0.29.1 except the lines moved to item 43. Open items from v0.28.0: the woods on a real phone and the Retroid (frame rate with the woods built). Gliding at the river wall is checked by height only, not in a browser. The Journal draws cells for finds in closed lands. The "lands" stamp needs Bram (cave) and cannot be earned. Juniper's level 4 tale speaks of the peaks as climbed. Anna's camp still needs all nine well stones. The Pond King's give line has no portrait. Suites not run on this build: `web_v07`, `web_v08`, `web_v12`, `web_std` and the full end-to-end run.
+42. Done in v0.29.1 except the lines moved to item 43. Open items from v0.29.0: the woods' lamps, mist and fireflies on a real phone and the Retroid (frame rate). Wooden Inn's loop seam and loudness (override 6). Five older Home Meadows posts closer than 4 m to a thing (worst 1.4 m, (39,45) and (7,37)). `lamps_near()` repeats `wander_report()`'s list. With Home Meadows off there is no night-kind look. The 8.2 MB song loads at start (G6.16 first-screen budget not measured).
+43. Open after v0.29.1 (carried from items 37 to 42): frame rate on a real phone and the Retroid for the tree fade, the night kinds (mist, moon glints, fireflies), the woods, the woods' lamps and Tansy. A real finger swipe on the Journal and the lantern light on a phone. `loudness.py` needs ffmpeg, which BC's PC lacks. Wooden Inn's loop seam and loudness (override 6). The full end-to-end run. The G6.16 first-screen budget: `snd.title_ms` logs the time to the title card (about 7 s on BC's PC, under the 10 s line, not yet checked by a suite). `web_v08` checks the Diorama camera only.
 
 ## Ideas to choose from (BC picks by number)
 
@@ -233,6 +249,11 @@ From the Open items in `STANDARDS_OVERRIDES.md`, plus what has not been tried on
 
 ## Decisions from BC
 
+- 2026-12-04 (v0.29.1): fix the open items 37 to 42 as a patch.
+- 2026-12-04 (v0.29.1): the "lands" stamp is earned by visiting every land that is open now. Saves that earned it keep it.
+- 2026-12-04 (v0.29.1): Anna's camp keeps needing all nine well stones. A line tells the player more stones lie in lands still closed.
+- 2026-12-04 (v0.29.1): the Journal draws cells only for finds in open lands.
+- 2026-12-04 (v0.29.1): the stamp "Wanderer" is renamed "Explorer" (same id). The West Field rock's cap becomes six-sided to fit its pillar.
 - 2026-12-04 (v0.29.0): the Autumn Woods get their own area music. BC picked "Wooden Inn" (Indieteur, CC0, OpenGameArt) from three CC0 tracks and chose to use the MP3 as is, not level-matched and with no loop fades (no ffmpeg installed). Override 6 (G5.28).
 - 2026-12-04 (v0.29.0): Tansy gets 4 spots in the Autumn Woods, 12 in all, in a 13-night cycle (one spot twice, never two nights running, every spot meets all four night kinds).
 - 2026-12-04 (v0.29.0): a new set "Autumn Night Wonders", one woods find per night kind (moon, mist, rain, fireflies). Finished sets on old saves stay finished.
@@ -312,7 +333,7 @@ From the Open items in `STANDARDS_OVERRIDES.md`, plus what has not been tried on
 
 ## Judgment calls in v0.20.0 (confirmed by BC 2026-11-19)
 
-1. Records shows the game's own 18 stamps as its achievements, so the Journal and Records always agree. Some take longer than two hours (Ten Sets, Curator) and Wanderer needs lands that are switched off today. The 2 hour line in G4.10 is for new achievements, and these stamps were already in the game. Ask BC if he wants a shorter list.
+1. Records shows the game's own 18 stamps as its achievements, so the Journal and Records always agree. Some take longer than two hours (Ten Sets, Curator) and Wanderer needs lands that are switched off today (v0.29.1: renamed Explorer, it now counts open lands only). The 2 hour line in G4.10 is for new achievements, and these stamps were already in the game. Ask BC if he wants a shorter list.
 2. The game keeps its own "Stamp earned" message, so the kit's achievement note is off.
 3. Kit 1.13.0, the newest (G10.4). Back moves to the top of the kit panels now. The game's own panels follow in Release 8.
 4. Keeper keeps its own speech box (G5.20). The handoff allowed the kit box only if the tests stayed green, and the story suite was not part of this release. Open item.
