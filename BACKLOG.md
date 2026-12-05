@@ -1,6 +1,6 @@
 # Keeper of the Hollow: backlog
 
-Updated 2026-12-04 with 3D v0.29.1 Loose ends (open items 37 to 42).
+Updated 2026-12-04 with 3D v0.30.0 More room (outdoor tiles 2 m to 3 m).
 
 ## Done
 
@@ -12,7 +12,21 @@ Updated 2026-12-04 with 3D v0.29.1 Loose ends (open items 37 to 42).
 
 - v0.29.0 Dressing the woods (2026-12-04, kit 1.28.0): 12 lamp posts along the Autumn Woods' paths, the woods' own song "Wooden Inn" (BC's pick, CC0, used as is, override 6), Tansy in 4 woods spots (12 in all, a 13-night cycle once the bridge is mended), a new set "Autumn Night Wonders" (Moon Leaf, Dewy Web, Leaf Boat, Ember Berry, one per kind of night), woods fireflies and mist, moths at every post. Item 36 is done.
 
+- v0.30.0 More room (2026-12-04, kit 1.28.0): BC's call, the areas felt cramped. Outdoor tiles go from 2 m to 3 m, so every place stands where it stood but the land is about 2.25 times bigger. Models, Act reach, jump, glide, walk speed and ground heights keep their size. Old saves land on the same tile. Lamp reach, firefly clouds, mist, step planks, signposts and the bridge mend radius follow the tiles. The longest common walk is 28 s (Lamplight Glade to the bridge). Next: Wild ground fills the new space.
 - v0.29.1 Loose ends (2026-12-04, kit 1.28.0): the code and test lines of open items 37 to 42. The welcome waits for the story and any panel, the well no longer reaches Mira's strip, Tansy waits while you talk or stand on her next spot, her staff follows her hand, Go to Tansy lands on dry ground and hides with her land, the Map counts tonight's finds only, the Pond King and the owl show portraits on their give lines, Juniper's chapter 4 line waits for the peaks, Anna's stones name the closed lands, the Journal hides closed-land cells, the stamp Explorer counts open lands, the West Field rock gets a six-sided cap, four lamp posts moved, the night look works with only the woods on, `_rim()` shares its mesh and materials, songs load late. Every browser suite has its own port. The device, sound and end-to-end lines move to item 43.
+
+### Judgment calls in v0.30.0 (for BC)
+
+1. The cabin room and the museum hall keep 2 m tiles. At 3 m the cabin room would be 48 by 30 m and its wall frames would float.
+2. Trees and bushes stand two per wooded tile, about 2.1 m apart, so the woods look as thick. Rocks and crystals stay one per tile.
+3. Signpost discovery (3 tiles) and the bridge mend radius (4.5 tiles) grow with the tiles. Act reach does not.
+4. Mist sheets and firefly clouds are 1.5 times wider at the same density, so they cover the same tiles.
+5. Lamp reach grows from 30 m to 45 m, so the same posts light around the keeper.
+6. The new space is plain grass for now. Wild ground (next) fills it.
+7. Saves are now version 2. An older build refuses a version 2 save as newer, so a phone with 0.29.1 cannot open a slot saved by 0.30.0.
+8. Fireflies: 17 per cloud (was 14) in clouds 1.5 times wider, about 544 on a firefly night (was 448).
+9. No tree, bush or rock stands in a walkway: the rope bridge, the step planks, the bridge deck and the ground before each log mouth (`world._in_walkway()`). Three things went, all by the rope bridge. Rocks count too.
+10. Hollow Mountain's ledges could already be walked straight up at 2 m tiles. The new slope check confirms 3 m tiles change nothing.
 
 ### Judgment calls in v0.29.1 (for BC)
 
@@ -202,6 +216,8 @@ Item 24, the Lantern Hill title card, shipped in v0.19.0 (BC said go on 2026-11-
 42. Done in v0.29.1 except the lines moved to item 43. Open items from v0.29.0: the woods' lamps, mist and fireflies on a real phone and the Retroid (frame rate). Wooden Inn's loop seam and loudness (override 6). Five older Home Meadows posts closer than 4 m to a thing (worst 1.4 m, (39,45) and (7,37)). `lamps_near()` repeats `wander_report()`'s list. With Home Meadows off there is no night-kind look. The 8.2 MB song loads at start (G6.16 first-screen budget not measured).
 43. Open after v0.29.1 (carried from items 37 to 42): frame rate on a real phone and the Retroid for the tree fade, the night kinds (mist, moon glints, fireflies), the woods, the woods' lamps and Tansy. A real finger swipe on the Journal and the lantern light on a phone. `loudness.py` needs ffmpeg, which BC's PC lacks. Wooden Inn's loop seam and loudness (override 6). The full end-to-end run. The G6.16 first-screen budget: `snd.title_ms` logs the time to the title card (about 7 s on BC's PC, under the 10 s line, not yet checked by a suite). `web_v08` checks the Diorama camera only.
 
+44. Open after v0.30.0: frame rate on a real phone and the Retroid with two trees per wooded tile (up to 56% more triangles in the deep woods) and the wider firefly clouds. The kit moves the pre-v0.14 `user://save.json` before the game's save upgrades are set, so that ancient file would load with a 2 m spot (a kit change, needs BC's yes). Everything in item 43 stays open.
+
 ## Ideas to choose from (BC picks by number)
 
 1. More caves and places to walk into: grottoes, cellars, a ruin, shops and homes. Works with or without flat terrain.
@@ -248,7 +264,9 @@ From the Open items in `STANDARDS_OVERRIDES.md`, plus what has not been tried on
 5. Copying characters, names, art, music or maps from any other game.
 
 ## Decisions from BC
+- 2026-12-04 (v0.30.0): the areas feel cramped. BC picked "spread it out": the same layout with every place further apart, tiles from 2 m to 3 m (about 2.25 times the ground). Models keep their size. Next after it: Wild ground (fill the new space), the Hollow Caves in two releases, shards that matter, village doors.
 
+- 2026-12-05 (v0.30.0): a tree from the two-per-tile woods blocked the rope bridge. BC picked "clear trees by bridges": no tree or bush stands near a rope bridge's path. The bridge stays where it is.
 - 2026-12-04 (v0.29.1): fix the open items 37 to 42 as a patch.
 - 2026-12-04 (v0.29.1): the "lands" stamp is earned by visiting every land that is open now. Saves that earned it keep it.
 - 2026-12-04 (v0.29.1): Anna's camp keeps needing all nine well stones. A line tells the player more stones lie in lands still closed.
