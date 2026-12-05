@@ -1,6 +1,6 @@
 # Keeper of the Hollow: backlog
 
-Updated 2026-12-04 with 3D v0.30.0 More room (outdoor tiles 2 m to 3 m).
+Updated 2026-12-05 with 3D v0.31.0 Wild ground (grass, leaves, clutter, benches and the crooked tree).
 
 ## Done
 
@@ -13,7 +13,20 @@ Updated 2026-12-04 with 3D v0.30.0 More room (outdoor tiles 2 m to 3 m).
 - v0.29.0 Dressing the woods (2026-12-04, kit 1.28.0): 12 lamp posts along the Autumn Woods' paths, the woods' own song "Wooden Inn" (BC's pick, CC0, used as is, override 6), Tansy in 4 woods spots (12 in all, a 13-night cycle once the bridge is mended), a new set "Autumn Night Wonders" (Moon Leaf, Dewy Web, Leaf Boat, Ember Berry, one per kind of night), woods fireflies and mist, moths at every post. Item 36 is done.
 
 - v0.30.0 More room (2026-12-04, kit 1.28.0): BC's call, the areas felt cramped. Outdoor tiles go from 2 m to 3 m, so every place stands where it stood but the land is about 2.25 times bigger. Models, Act reach, jump, glide, walk speed and ground heights keep their size. Old saves land on the same tile. Lamp reach, firefly clouds, mist, step planks, signposts and the bridge mend radius follow the tiles. The longest common walk is 28 s (Lamplight Glade to the bridge). Next: Wild ground fills the new space.
+- v0.31.0 Wild ground (2026-12-05, kit 1.28.0): fills the new space from idea 00a. Swaying grass on open ground in Home Meadows and dry tufts with fallen leaves on the Autumn Woods' floor, thicker by the paths. Leaves fall round the keeper in the woods. 27 pieces of lived-in clutter in Home Meadows and 28 in the woods: fallen logs, mushroom rings, firewood by the cabin and the campfires, crates by the garden, lanterns on fence posts and stumps. 4 more benches a land at views, and sitting faces the view. A giant crooked tree hung with lanterns is the woods' lit landmark. Reduce motion stills the grass and the falling leaves. +7 to +17 draw calls at the six v0.30.0 spots.
 - v0.29.1 Loose ends (2026-12-04, kit 1.28.0): the code and test lines of open items 37 to 42. The welcome waits for the story and any panel, the well no longer reaches Mira's strip, Tansy waits while you talk or stand on her next spot, her staff follows her hand, Go to Tansy lands on dry ground and hides with her land, the Map counts tonight's finds only, the Pond King and the owl show portraits on their give lines, Juniper's chapter 4 line waits for the peaks, Anna's stones name the closed lands, the Journal hides closed-land cells, the stamp Explorer counts open lands, the West Field rock gets a six-sided cap, four lamp posts moved, the night look works with only the woods on, `_rim()` shares its mesh and materials, songs load late. Every browser suite has its own port. The device, sound and end-to-end lines move to item 43.
+
+### Judgment calls in v0.31.0 (for BC)
+
+1. Every clutter piece keeps 4 m plus its own size from anything you use or find and from all 12 Tansy spots. So the firewood stands about 6 m from the cabin wall and the garden crate about 8 m from the garden.
+2. Grass keeps only 1 m clear of things, or every find would sit in a bare patch that gives it away.
+3. Clutter is baked into one mesh per block of 20 tiles. Grass uses one MultiMesh per block of 10 tiles. Grass casts no shadow and draws out to 70 m.
+4. The clutter tiles are fixed in the data, picked by a planning script near the spots in the brief.
+5. The 8 new bench lines are new writing. Please read them on the benches.
+6. The crooked tree stands at tile (92, 36), 7.8 tiles from the woods' heart: the nearest spot 4 m clear of everything. Its one real light shares the 4 light budget with the posts.
+7. Home Meadows keeps the Old Well as its lit landmark.
+8. Mushroom rings are not solid. Logs, firewood, crates, lantern posts, stumps and the tree are.
+9. Wild ground adds about 0.3 to 0.5 s to the load on BC's PC.
 
 ### Judgment calls in v0.30.0 (for BC)
 
@@ -170,7 +183,7 @@ Item 24, the Lantern Hill title card, shipped in v0.19.0 (BC said go on 2026-11-
 
 ## Asked for by BC, not built yet
 
-00a. In part in 3D v0.16.0 (fireflies, moths at lamps, pond ripples, owls and frogs, the Old Well glow). Still to discuss: the rest of this list. Feedback from an r/aigamedev thread on another dev's cozy 3D world, mapped to this game (BC, 2026-11-15).
+00a. In part in 3D v0.16.0 (fireflies, moths at lamps, pond ripples, owls and frogs, the Old Well glow) and v0.31.0 (drifting leaves, swaying grass, the crooked tree, benches at views, lived-in clutter). Still to discuss: the rest of this list. Feedback from an r/aigamedev thread on another dev's cozy 3D world, mapped to this game (BC, 2026-11-15).
    - Life and sound: fireflies, moths at lamps, drifting leaves, swaying grass and trees, ripples in ponds, night sound layers (crickets, owls, wind, water).
    - Light and mood: a dark base, warm pools of lamp light, cool moon rim light, distance fog, one lit landmark per area (the Old Well, the Waylight tower, a giant crooked tree).
    - Layout: gentle hills instead of flat ground, worn dirt paths, lamps at path crossings and benches at views with uneven gaps, lived-in clutter placed on purpose (firewood, a lantern on a fence post, a fallen log, mushroom rings).
@@ -217,6 +230,8 @@ Item 24, the Lantern Hill title card, shipped in v0.19.0 (BC said go on 2026-11-
 43. Open after v0.29.1 (carried from items 37 to 42): frame rate on a real phone and the Retroid for the tree fade, the night kinds (mist, moon glints, fireflies), the woods, the woods' lamps and Tansy. A real finger swipe on the Journal and the lantern light on a phone. `loudness.py` needs ffmpeg, which BC's PC lacks. Wooden Inn's loop seam and loudness (override 6). The full end-to-end run. The G6.16 first-screen budget: `snd.title_ms` logs the time to the title card (about 7 s on BC's PC, under the 10 s line, not yet checked by a suite). `web_v08` checks the Diorama camera only.
 
 44. Open after v0.30.0: frame rate on a real phone and the Retroid with two trees per wooded tile (up to 56% more triangles in the deep woods) and the wider firefly clouds. The kit moves the pre-v0.14 `user://save.json` before the game's save upgrades are set, so that ancient file would load with a 2 m spot (a kit change, needs BC's yes). Everything in item 43 stays open.
+
+45. Open after v0.31.0: frame rate on a real phone and the Retroid with the grass (about 6,100 tufts in Home Meadows and 4,700 in the woods), the falling leaves and the crooked tree's light. Everything in items 43 and 44 stays open.
 
 ## Ideas to choose from (BC picks by number)
 
@@ -267,6 +282,7 @@ From the Open items in `STANDARDS_OVERRIDES.md`, plus what has not been tried on
 - 2026-12-04 (v0.30.0): the areas feel cramped. BC picked "spread it out": the same layout with every place further apart, tiles from 2 m to 3 m (about 2.25 times the ground). Models keep their size. Next after it: Wild ground (fill the new space), the Hollow Caves in two releases, shards that matter, village doors.
 
 - 2026-12-05 (v0.30.0): a tree from the two-per-tile woods blocked the rope bridge. BC picked "clear trees by bridges": no tree or bush stands near a rope bridge's path. The bridge stays where it is.
+- 2026-12-05 (v0.31.0): BC said "continue to Wild ground": grass, leaves, clutter, benches at views and a lit crooked tree in the woods, from idea 00a. Next: the Hollow Caves in two releases, shards that matter, village doors.
 - 2026-12-04 (v0.29.1): fix the open items 37 to 42 as a patch.
 - 2026-12-04 (v0.29.1): the "lands" stamp is earned by visiting every land that is open now. Saves that earned it keep it.
 - 2026-12-04 (v0.29.1): Anna's camp keeps needing all nine well stones. A line tells the player more stones lie in lands still closed.
