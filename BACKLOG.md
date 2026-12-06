@@ -1,6 +1,6 @@
 # Keeper of the Hollow: backlog
 
-Updated 2026-12-05 with 3D v0.31.0 Wild ground (grass, leaves, clutter, benches and the crooked tree).
+Updated 2026-12-05 with 3D v0.32.0 The Hollow Caves, part 1 (the Cave and the Deep Cave open, the Hush and the Old One).
 
 ## Done
 
@@ -14,7 +14,19 @@ Updated 2026-12-05 with 3D v0.31.0 Wild ground (grass, leaves, clutter, benches 
 
 - v0.30.0 More room (2026-12-04, kit 1.28.0): BC's call, the areas felt cramped. Outdoor tiles go from 2 m to 3 m, so every place stands where it stood but the land is about 2.25 times bigger. Models, Act reach, jump, glide, walk speed and ground heights keep their size. Old saves land on the same tile. Lamp reach, firefly clouds, mist, step planks, signposts and the bridge mend radius follow the tiles. The longest common walk is 28 s (Lamplight Glade to the bridge). Next: Wild ground fills the new space.
 - v0.31.0 Wild ground (2026-12-05, kit 1.28.0): fills the new space from idea 00a. Swaying grass on open ground in Home Meadows and dry tufts with fallen leaves on the Autumn Woods' floor, thicker by the paths. Leaves fall round the keeper in the woods. 27 pieces of lived-in clutter in Home Meadows and 28 in the woods: fallen logs, mushroom rings, firewood by the cabin and the campfires, crates by the garden, lanterns on fence posts and stumps. 4 more benches a land at views, and sitting faces the view. A giant crooked tree hung with lanterns is the woods' lit landmark. Reduce motion stills the grass and the falling leaves. +7 to +17 draw calls at the six v0.30.0 spots.
+- v0.32.0 The Hollow Caves, part 1 (2026-12-05, kit 1.28.0): BC picked "both caves now". The Cave and the Deep Cave open with Home Meadows and the Autumn Woods: 20 more finds (134 in all), Bram's rope ladder after three different Cave Crystals, the Hush (shard 3, the Lantern and three crystals) and the Old One (shard 4, five echoes) in either order. The Hush is a small hooded violet glow and the Old One a huge pale blind fish in the Deep Cave lake, each with one light and a portrait. The caves keep 2 m tiles. The Explorer stamp needs both caves (a stamp you have stays). No night weather underground and the nightfall note waits until you are outside. The land guardians face south toward the camera. Neighbors with news lists open lands only. Lamps, music and walk-in spots wait for v0.33.0.
 - v0.29.1 Loose ends (2026-12-04, kit 1.28.0): the code and test lines of open items 37 to 42. The welcome waits for the story and any panel, the well no longer reaches Mira's strip, Tansy waits while you talk or stand on her next spot, her staff follows her hand, Go to Tansy lands on dry ground and hides with her land, the Map counts tonight's finds only, the Pond King and the owl show portraits on their give lines, Juniper's chapter 4 line waits for the peaks, Anna's stones name the closed lands, the Journal hides closed-land cells, the stamp Explorer counts open lands, the West Field rock gets a six-sided cap, four lamp posts moved, the night look works with only the woods on, `_rim()` shares its mesh and materials, songs load late. Every browser suite has its own port. The device, sound and end-to-end lines move to item 43.
+
+### Judgment calls in v0.32.0 (for BC)
+
+1. The caves keep 2 m tiles (`T_CAVE`). On 3 m tiles the tunnels read as wide empty floors. Saves made in a cave load on the same spot.
+2. Either cave guardian may come first. The shard number counts shards won, so the Old One can give "3 of 10" before the Hush. No line names a guardian not yet met.
+3. The Hush, the Pond King, Grandmother Owl and the lizard now face south (+Z), toward the default camera. Their spots did not move. Old Rime already faced south.
+4. The Old One lies about 2.4 m off the bank nearest the ladder's foot, facing its talk tile. Its spot can never be the ladder tile.
+5. A nightfall note held underground is dropped if that night ends before you come out.
+6. Chapters still run on echoes, the well, the truth and the book. Shards 3 and 4 add princess lines, not a chapter.
+7. Tester tools > Go to a place keeps "The Cave" at the outside signpost and adds "Inside the Cave" and "Deep Cave".
+8. The game page and the Game Shelf card now name the Hollow Caves (added at the ship, 2026-12-06). The page lead adds the caves. Things to do counts eight neighbors with two more to come and gains a line on Bram's ladder, the Hush and the Old One. The old line said the caves open in later updates. The wording is new, please read it.
 
 ### Judgment calls in v0.31.0 (for BC)
 
@@ -233,6 +245,8 @@ Item 24, the Lantern Hill title card, shipped in v0.19.0 (BC said go on 2026-11-
 
 45. Open after v0.31.0: frame rate on a real phone and the Retroid with the grass (about 6,100 tufts in Home Meadows and 4,700 in the woods), the falling leaves and the crooked tree's light. Everything in items 43 and 44 stays open.
 
+46. Open after v0.32.0: frame rate on a real phone and the Retroid in the caves (the Hush's and the Old One's lights sit outside the lamp light budget). The "friends" stamp needs every villager, including Frost and Sol in closed lands, so nobody can earn it. The Journal's Anna stories count still includes closed-land tales. A cave save from the 3 m tile builds (v0.30.0 and v0.31.0, caves off) is not moved to 2 m. Cave lamps, music and walk-in spots are v0.33.0. Everything in items 43 to 45 stays open.
+
 ## Ideas to choose from (BC picks by number)
 
 1. More caves and places to walk into: grottoes, cellars, a ruin, shops and homes. Works with or without flat terrain.
@@ -279,6 +293,7 @@ From the Open items in `STANDARDS_OVERRIDES.md`, plus what has not been tried on
 5. Copying characters, names, art, music or maps from any other game.
 
 ## Decisions from BC
+- 2026-12-05 (v0.32.0): BC picked "both caves now": the Cave and the Deep Cave open together with the Hush and the Old One, shards 3 and 4. v0.33.0 dresses them.
 - 2026-12-04 (v0.30.0): the areas feel cramped. BC picked "spread it out": the same layout with every place further apart, tiles from 2 m to 3 m (about 2.25 times the ground). Models keep their size. Next after it: Wild ground (fill the new space), the Hollow Caves in two releases, shards that matter, village doors.
 
 - 2026-12-05 (v0.30.0): a tree from the two-per-tile woods blocked the rope bridge. BC picked "clear trees by bridges": no tree or bush stands near a rope bridge's path. The bridge stays where it is.
