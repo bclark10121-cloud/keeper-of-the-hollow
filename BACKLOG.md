@@ -14,8 +14,21 @@ Updated 2026-12-05 with 3D v0.32.0 The Hollow Caves, part 1 (the Cave and the De
 
 - v0.30.0 More room (2026-12-04, kit 1.28.0): BC's call, the areas felt cramped. Outdoor tiles go from 2 m to 3 m, so every place stands where it stood but the land is about 2.25 times bigger. Models, Act reach, jump, glide, walk speed and ground heights keep their size. Old saves land on the same tile. Lamp reach, firefly clouds, mist, step planks, signposts and the bridge mend radius follow the tiles. The longest common walk is 28 s (Lamplight Glade to the bridge). Next: Wild ground fills the new space.
 - v0.31.0 Wild ground (2026-12-05, kit 1.28.0): fills the new space from idea 00a. Swaying grass on open ground in Home Meadows and dry tufts with fallen leaves on the Autumn Woods' floor, thicker by the paths. Leaves fall round the keeper in the woods. 27 pieces of lived-in clutter in Home Meadows and 28 in the woods: fallen logs, mushroom rings, firewood by the cabin and the campfires, crates by the garden, lanterns on fence posts and stumps. 4 more benches a land at views, and sitting faces the view. A giant crooked tree hung with lanterns is the woods' lit landmark. Reduce motion stills the grass and the falling leaves. +7 to +17 draw calls at the six v0.30.0 spots.
+- v0.33.0 The Hollow Caves, part 2 (2026-12-06, kit 1.29.0): the caves are dressed. BC picked "lanterns up, crystals down": 12 miners' lanterns on timber posts in the Cave and 10 glowing crystal clusters in the Deep Cave, in one light budget with the village posts and both cave guardians. Six dressed nooks, each with a seat and a line: Bram's camp, the crystal ring and the mushroom hollow in the Cave, the lake landing with its jetty, the old workings and the glow worm nook in the Deep Cave. The cave song is "Crystal Cave" by cynicmusic (CC0, BC's pick from three), used as downloaded and played 5 dB down. New checks: cave_lamps_check, nooks_check, cave_song_check.
 - v0.32.0 The Hollow Caves, part 1 (2026-12-05, kit 1.28.0): BC picked "both caves now". The Cave and the Deep Cave open with Home Meadows and the Autumn Woods: 20 more finds (134 in all), Bram's rope ladder after three different Cave Crystals, the Hush (shard 3, the Lantern and three crystals) and the Old One (shard 4, five echoes) in either order. The Hush is a small hooded violet glow and the Old One a huge pale blind fish in the Deep Cave lake, each with one light and a portrait. The caves keep 2 m tiles. The Explorer stamp needs both caves (a stamp you have stays). No night weather underground and the nightfall note waits until you are outside. The land guardians face south toward the camera. Neighbors with news lists open lands only. Lamps, music and walk-in spots wait for v0.33.0.
 - v0.29.1 Loose ends (2026-12-04, kit 1.28.0): the code and test lines of open items 37 to 42. The welcome waits for the story and any panel, the well no longer reaches Mira's strip, Tansy waits while you talk or stand on her next spot, her staff follows her hand, Go to Tansy lands on dry ground and hides with her land, the Map counts tonight's finds only, the Pond King and the owl show portraits on their give lines, Juniper's chapter 4 line waits for the peaks, Anna's stones name the closed lands, the Journal hides closed-land cells, the stamp Explorer counts open lands, the West Field rock gets a six-sided cap, four lamp posts moved, the night look works with only the woods on, `_rim()` shares its mesh and materials, songs load late. Every browser suite has its own port. The device, sound and end-to-end lines move to item 43.
+
+### Judgment calls in v0.33.0 (for BC)
+
+1. A nook piece keeps 1.5 m from a cave lamp, not 4 m. A lamp is scenery that lights a nook. Finds and things you use keep the full 4 m.
+2. The six nook lines are new writing. Two were rewritten after the review: Bram's bedroll is laid out, and the lake water laps "slow and easy". Please read all six on the seats.
+3. A guardian keeps its light while you stand within 6 m of its talk spot, whatever lamps are nearer.
+4. The caves always play Crystal Cave. The Music setting's one-song choice still applies outdoors only, as before. Crystal Cave is last in that list.
+5. Crystal Cave plays 5 dB down, measured by RMS against the other songs. BC agreed override row 7 (G5.28) on 2026-12-06.
+6. Every seat's solid part is now 0.4 m deep, the wooden benches outdoors too, so a sitting keeper never overlaps it.
+7. The water beside the jetty is waist deep. You wade there. A swimmer cannot climb onto the deck and walks out at the shore.
+8. The glowing crystals and mushroom caps do not fade when they stand between the camera and the keeper, so the two rings open to the south.
+9. Near a cave seat the auto camera pulls back as at any bench.
 
 ### Judgment calls in v0.32.0 (for BC)
 
@@ -247,6 +260,8 @@ Item 24, the Lantern Hill title card, shipped in v0.19.0 (BC said go on 2026-11-
 
 46. Open after v0.32.0: frame rate on a real phone and the Retroid in the caves (the Hush's and the Old One's lights sit outside the lamp light budget). The "friends" stamp needs every villager, including Frost and Sol in closed lands, so nobody can earn it. The Journal's Anna stories count still includes closed-land tales. A cave save from the 3 m tile builds (v0.30.0 and v0.31.0, caves off) is not moved to 2 m. Cave lamps, music and walk-in spots are v0.33.0. Everything in items 43 to 45 stays open.
 
+47. Open after v0.33.0: frame rate on a real phone and the Retroid with the cave lamps and nooks (about 5 more draw calls for the lamps and up to 12 for the nooks, by mesh count, not measured on a device). Nobody has listened to Crystal Cave in the game: its loop has about 55 ms of silence and it peaks at 0 dBFS (override row 7, agreed by BC 2026-12-06). The author asks to be told when the song is used. From the fresh review, not done: each solid piece makes its own collision shape, the 22 cave lamps add 34 shapes to the world body one by one, the lamp meshes have no draw distance limit (E3.4), `_lamp_lights()` sorts about 50 lamps every 0.4 s, the song loads on first entry to a cave, the glow threads pass through the keeper's head. The page and Shelf pictures still show no cave. Everything in items 43 to 46 stays open, except the guardians' lights, which are in the lamp budget now.
+
 ## Ideas to choose from (BC picks by number)
 
 1. More caves and places to walk into: grottoes, cellars, a ruin, shops and homes. Works with or without flat terrain.
@@ -293,6 +308,7 @@ From the Open items in `STANDARDS_OVERRIDES.md`, plus what has not been tried on
 5. Copying characters, names, art, music or maps from any other game.
 
 ## Decisions from BC
+- 2026-12-06 (v0.33.0): BC picked "lanterns up, crystals down" for the cave lamps, "dressed nooks" for the walk-in spots (three per cave, a seat and a line each, the cave map unchanged), song 1 "Crystal Cave (song18)" from three CC0 songs, and "ship when green".
 - 2026-12-05 (v0.32.0): BC picked "both caves now": the Cave and the Deep Cave open together with the Hush and the Old One, shards 3 and 4. v0.33.0 dresses them.
 - 2026-12-04 (v0.30.0): the areas feel cramped. BC picked "spread it out": the same layout with every place further apart, tiles from 2 m to 3 m (about 2.25 times the ground). Models keep their size. Next after it: Wild ground (fill the new space), the Hollow Caves in two releases, shards that matter, village doors.
 
