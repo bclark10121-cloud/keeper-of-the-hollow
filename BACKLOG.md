@@ -307,7 +307,7 @@ Item 24, the Lantern Hill title card, shipped in v0.19.0 (BC said go on 2026-11-
 14. In part in 3D v0.18.0: 15 KayKit props around Home Meadows. Still open: models for the finds (they are icons and simple shapes today) and props in the other lands.
 15. In part in 3D v0.17.0: five secret spots in Home Meadows with notes from Anna. More come with the other lands.
 16. Free demo app on Google Play.
-17. Game reviews to borrow from: Alba: A Wildlife Adventure, Animal Crossing and games like A Short Hike.
+17. Game reviews to borrow from: a wildlife photo adventure, a village life game and short hiking adventures.
 18. Rename the game to The Waylight Wander. Filed by BC as backlog. Nothing renamed.
 19. Done in 3D v0.16.0. On-screen buttons: parchment discs for Jump and Act and a parchment stick, shown only while playing by touch.
 20. Done in 3D v0.17.0. Glider look: moth-like cloth wings in cream with a red border, dark veins, a wooden spar and two ribbons. Original, built in code.
